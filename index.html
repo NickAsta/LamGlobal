@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全球林氏企業家協會</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        body { 
+            background-color: #f8f9fa; 
+            display: flex; 
+            flex-direction: column; 
+            min-height: 100vh; 
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+        main { flex: 1; }
+        
+        /* 頁面切換動畫 */
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* 導覽列樣式 */
+        .navbar { border-bottom: 1px solid #eaeaea; }
+        .nav-link.active {
+            font-weight: bold;
+            color: #0d6efd !important;
+            border-bottom: 2px solid #0d6efd;
+        }
+        
+        /* 輔助樣式與動畫 */
+        .hover-lift { transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease; }
+        .hover-lift:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 15px 30px rgba(15, 46, 95, 0.15) !important; 
+        }
+        
+        /* 卡片圖示懸浮放大特效 */
+        .hover-lift .fs-1, .hover-lift .fs-4 { transition: transform 0.3s ease; display: inline-block; }
+        .hover-lift:hover .fs-1, .hover-lift:hover .fs-4 { transform: scale(1.15) rotate(5deg); }
+
+        /* 錯落進場動畫 */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .stagger-1 { animation: fadeInUp 0.6s ease-out 0.1s both; }
+        .stagger-2 { animation: fadeInUp 0.6s ease-out 0.2s both; }
+        .stagger-3 { animation: fadeInUp 0.6s ease-out 0.3s both; }
+        .stagger-4 { animation: fadeInUp 0.6s ease-out 0.4s both; }
+
+        .text-shadow { text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .tracking-wider { letter-spacing: 0.1em; }
+        
+        /* 英雄區塊背景 */
+        .hero-section {
+            min-height: 80vh;
+            background: linear-gradient(rgba(15, 46, 95, 0.85), rgba(0, 0, 0, 0.7)), url("https://images.unsplash.com/photo-1556761175-4b46a572b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80") center/cover no-repeat;
+        }
+
+        /* 覆蓋主題色 (尊貴深藍與香檳金) */
+        :root {
+            --bs-primary: #0f2e5f;
+            --bs-primary-rgb: 15, 46, 95;
+            --bs-warning: #d4af37;
+            --bs-warning-rgb: 212, 175, 55;
+        }
+        .text-primary { color: #0f2e5f !important; }
+        .bg-primary { background-color: #0f2e5f !important; }
+        .btn-primary { background-color: #0f2e5f !important; border-color: #0f2e5f !important; color: white !important;}
+        .btn-primary:hover { background-color: #0a1f40 !important; border-color: #0a1f40 !important; }
+        .border-primary { border-color: #0f2e5f !important; }
+        .nav-link.active { color: #0f2e5f !important; border-bottom: 2px solid #0f2e5f; }
+        .text-gold { color: #d4af37 !important; }
+        .bg-gold { background-color: #d4af37 !important; color: #fff; }
+        
+        .form-label { font-weight: 600; color: #495057; }
+        .section-title-line { width: 50px; height: 4px; background-color: #d4af37; margin: 15px auto 30px; border-radius: 2px; }
+    </style>
+</head>
+<body>
+
+    <!-- 頂部導覽列 -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top py-3 shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center text-primary" href="#" onclick="navigateTo('home'); return false;">
+                <i class="bi bi-globe-asia-australia fs-3 me-2"></i>
+                <div class="d-flex flex-column">
+                    <span class="fs-5 tracking-wider">全球林氏企業家協會</span>
+                </div>
+            </a>
+            
+            <!-- 手機版選單按鈕 -->
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 fw-medium">
+                    <li class="nav-item px-2">
+                        <a class="nav-link" data-page="home" href="#" onclick="navigateTo('home'); return false;">首頁</a>
+                    </li>
+                    <li class="nav-item px-2">
+                        <a class="nav-link" data-page="about" href="#" onclick="navigateTo('about'); return false;">關於我們</a>
+                    </li>
+                    <li class="nav-item px-2">
+                        <a class="nav-link" data-page="members" href="#" onclick="navigateTo('members'); return false;">協會架構</a>
+                    </li>
+                    <li class="nav-item px-2">
+                        <a class="nav-link" data-page="news" href="#" onclick="navigateTo('news'); return false;">新聞與動態</a>
+                    </li>
+                    <li class="nav-item px-2">
+                        <a class="nav-link" data-page="contact" href="#" onclick="navigateTo('contact'); return false;">聯絡我們</a>
+                    </li>
+                </ul>
+                <div class="d-flex mt-3 mt-lg-0">
+                    <button class="btn btn-primary rounded-pill px-4 fw-bold w-100" onclick="navigateTo('join')">
+                        加入我們 <i class="bi bi-arrow-right-short"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <!-- ================= 1. 首頁 (Home) ================= -->
+        <div id="home" class="page-section d-none fade-in">
+            <!-- Hero Section -->
+            <div class="position-relative text-white d-flex align-items-center hero-section">
+                <div class="container position-relative z-1 text-center py-5">
+                    <span class="badge bg-warning text-dark px-3 py-2 rounded-pill mb-4 fs-6 fw-bold">全球林氏企業家協會</span>
+                    <h1 class="display-2 fw-bolder mb-4 text-shadow">林氏厚德<br>商道傳承</h1>
+                    <p class="lead fs-3 mb-5 mx-auto" style="max-width: 800px; font-weight: 300;">
+                        凝聚全球林氏企業家，搭建低成本、高效益的資源對接平台，共創無限商機。
+                    </p>
+                    <div class="d-flex justify-content-center gap-3 flex-wrap">
+                        <button class="btn btn-warning btn-lg px-5 py-3 fw-bold rounded-pill shadow" onclick="navigateTo('join')">
+                            立即申請入會
+                        </button>
+                        <button class="btn btn-outline-light btn-lg px-5 py-3 fw-bold rounded-pill" onclick="navigateTo('about')">
+                            了解協會宗旨
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 核心價值 (Features) -->
+            <div class="py-5 bg-light">
+                <div class="container py-5">
+                    <div class="text-center mb-5">
+                        <h2 class="fw-bold display-6">協會四大核心支柱</h2>
+                        <div class="section-title-line"></div>
+                    </div>
+                    <div class="row g-4 text-center">
+                        <div class="col-md-6 col-lg-3 stagger-1">
+                            <div class="card h-100 border-0 shadow-sm p-4 hover-lift rounded-4">
+                                <div class="mb-3 fs-1 text-primary"><i class="bi bi-people-fill"></i></div>
+                                <h4 class="fw-bold mb-3">團結宗親</h4>
+                                <p class="text-muted mb-0">弘揚林氏文化，增強聯繫與認識，建立互助互信。</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 stagger-2">
+                            <div class="card h-100 border-0 shadow-sm p-4 hover-lift rounded-4">
+                                <div class="mb-3 fs-1 text-success"><i class="bi bi-graph-up-arrow"></i></div>
+                                <h4 class="fw-bold mb-3">促進業務</h4>
+                                <p class="text-muted mb-0">分享經驗與資源，促進宗親之間的業務交流和合作。</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 stagger-3">
+                            <div class="card h-100 border-0 shadow-sm p-4 hover-lift rounded-4">
+                                <div class="mb-3 fs-1 text-info"><i class="bi bi-globe"></i></div>
+                                <h4 class="fw-bold mb-3">建立影響力</h4>
+                                <p class="text-muted mb-0">推動全球市場發展，讓林氏成為最具影響力的姓氏之一。</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 stagger-4">
+                            <div class="card h-100 border-0 shadow-sm p-4 hover-lift rounded-4">
+                                <div class="mb-3 fs-1 text-danger"><i class="bi bi-heart-fill"></i></div>
+                                <h4 class="fw-bold mb-3">回饋社會</h4>
+                                <p class="text-muted mb-0">提倡關懷社會、幫助弱勢，經費盈餘作慈善用途。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 全球影響力 (Impact Stats) - [新增區塊] -->
+            <div class="py-5 bg-primary text-white position-relative overflow-hidden">
+                <div class="position-absolute top-0 start-0 w-100 h-100" style="background: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat; opacity: 0.1;"></div>
+                <div class="container py-5 position-relative z-1">
+                    <div class="row g-4 text-center justify-content-center">
+                        <div class="col-6 col-md-3">
+                            <h2 class="display-3 fw-bolder text-gold mb-2">20+</h2>
+                            <p class="fs-5 mb-0 opacity-75">涵蓋國家及地區</p>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <h2 class="display-3 fw-bolder text-gold mb-2">500+</h2>
+                            <p class="fs-5 mb-0 opacity-75">全球企業會員</p>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <h2 class="display-3 fw-bolder text-gold mb-2">100+</h2>
+                            <p class="fs-5 mb-0 opacity-75">資源對接項目</p>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <h2 class="display-3 fw-bolder text-gold mb-2"><i class="bi bi-infinity"></i></h2>
+                            <p class="fs-5 mb-0 opacity-75">未來商務潛力</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 重點活動預告 -->
+            <div class="py-5 my-4">
+                <div class="container">
+                    <div class="card border-0 shadow-lg overflow-hidden rounded-4">
+                        <div class="row g-0 align-items-center">
+                            <div class="col-lg-5 bg-primary text-white p-5 h-100 d-flex flex-column justify-content-center">
+                                <span class="badge bg-white text-primary rounded-pill mb-3 align-self-start fs-6 shadow-sm">年度盛事預告</span>
+                                <h2 class="fw-bold display-5 mb-3">創會周年慶典<br>暨 就職典禮</h2>
+                                <p class="fs-5 opacity-75 mb-4">誠摯邀請全球林氏宗親共襄盛舉，見證歷史時刻。</p>
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="bi bi-calendar-event fs-4 me-3 text-warning"></i>
+                                    <span class="fs-5">2026年1月30日 (五)</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-4">
+                                    <i class="bi bi-geo-alt-fill fs-4 me-3 text-warning"></i>
+                                    <span class="fs-5">九龍富豪酒店2樓凡爾賽廳</span>
+                                </div>
+                                <button class="btn btn-warning rounded-pill fw-bold w-50" onclick="navigateTo('contact')">了解詳情</button>
+                            </div>
+                            <div class="col-lg-7 d-none d-lg-block" style="min-height: 450px; background: url('https://images.unsplash.com/photo-1511578314322-379afb476865?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80') center/cover;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 關於我們摘要 -->
+            <div class="container py-5 mb-2">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="關於我們" class="img-fluid rounded-4 shadow-lg">
+                            <div class="position-absolute bottom-0 end-0 bg-white p-4 rounded-start-4 shadow border-top border-start border-gold border-4 d-none d-md-block" style="margin-bottom: 2rem; max-width: 250px;">
+                                <h5 class="fw-bold text-primary m-0">「厚德載物<br>商道傳承」</h5>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 pe-lg-5">
+                        <h2 class="fw-bold mb-4 display-6">建立互助商道，<br>傳承家族榮耀</h2>
+                        <p class="lead text-dark mb-4 fw-medium" style="line-height: 1.8;">
+                            「成立本協會目的希望透過協會去凝聚與及團結宗親，協助宗親以低成本/高效益方式去對接資源，創造更多商機，以助各會員事業之發展。」
+                        </p>
+                        <p class="text-muted mb-5" style="line-height: 1.8;">
+                            籌備過程有幸遇到一班志同道合有共同付出互助理念之宗親群策群力得以迅速籌組本協會，期望本會宗親以互助理念可以弘揚林氏家族，令到更多宗親能夠受益受惠。
+                        </p>
+                        <button class="btn btn-outline-primary btn-lg rounded-pill px-4 hover-lift" onclick="navigateTo('about')">
+                            閱讀完整會長致辭
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 會員專屬權益 (Benefits) - [新增區塊] -->
+            <div class="py-5 bg-white border-top">
+                <div class="container py-5">
+                    <div class="text-center mb-5">
+                        <h2 class="fw-bold display-6">會員專屬權益</h2>
+                        <div class="section-title-line"></div>
+                        <p class="text-muted fs-5">加入全球林氏企業家協會，您將獲得全方位的商業支持</p>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="d-flex align-items-start p-4 border rounded-4 shadow-sm hover-lift h-100 bg-light">
+                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center flex-shrink-0 me-4 shadow" style="width: 60px; height: 60px;">
+                                    <i class="bi bi-briefcase-fill fs-3 text-gold"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-2">商機優先配對</h5>
+                                    <p class="text-muted mb-0 small" style="line-height: 1.6;">定期舉辦線上線下商務對接會，為會員精準尋找最合適的合作夥伴與投資機會。</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="d-flex align-items-start p-4 border rounded-4 shadow-sm hover-lift h-100 bg-light">
+                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center flex-shrink-0 me-4 shadow" style="width: 60px; height: 60px;">
+                                    <i class="bi bi-diagram-3-fill fs-3 text-gold"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-2">全球人脈網絡</h5>
+                                    <p class="text-muted mb-0 small" style="line-height: 1.6;">打破地域限制，與世界各地的林氏傑出企業家建立深厚的互信關係與跨國網絡。</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="d-flex align-items-start p-4 border rounded-4 shadow-sm hover-lift h-100 bg-light">
+                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center flex-shrink-0 me-4 shadow" style="width: 60px; height: 60px;">
+                                    <i class="bi bi-lightbulb-fill fs-3 text-gold"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-2">行業智慧共享</h5>
+                                    <p class="text-muted mb-0 small" style="line-height: 1.6;">參與大咖專題講座、名企考察，獲取第一手市場資訊與前沿政策解讀，提升競爭力。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 最新動態 (News Teaser) - [新增區塊] -->
+            <div class="py-5 bg-light">
+                <div class="container py-5">
+                    <div class="d-flex justify-content-between align-items-end mb-4">
+                        <div>
+                            <h2 class="fw-bold display-6 mb-0">最新動態</h2>
+                            <div class="section-title-line m-0 mt-3"></div>
+                        </div>
+                        <button class="btn btn-outline-primary rounded-pill px-4 d-none d-md-block hover-lift" onclick="navigateTo('news')">
+                            查看全部動態 <i class="bi bi-arrow-right"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="row g-4 mt-2" id="home-news-list">
+                        <!-- 由 JavaScript 渲染最新 3 篇文章 -->
+                    </div>
+                    
+                    <div class="text-center mt-5 d-block d-md-none">
+                        <button class="btn btn-outline-primary rounded-pill px-4 w-100" onclick="navigateTo('news')">
+                            查看全部動態
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 底部 CTA -->
+            <div class="bg-primary text-white text-center py-5">
+                <div class="container py-5">
+                    <h2 class="fw-bold mb-4 display-5 text-gold">準備好加入我們了嗎？</h2>
+                    <p class="fs-5 mb-5 opacity-75" style="max-width: 600px; margin: 0 auto;">結識全球林氏企業家與專業人士，擴大人脈網絡，共同提升全球市場的業務競爭力。</p>
+                    <button class="btn btn-warning btn-lg rounded-pill px-5 py-3 fw-bold text-dark fs-5 shadow-lg hover-lift" onclick="navigateTo('join')">
+                        <i class="bi bi-person-plus-fill me-2"></i>填寫入會申請表
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 2. 關於我們 (About Us) ================= -->
+        <div id="about" class="page-section d-none fade-in py-5">
+            <div class="container py-4">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold display-5">關於我們</h2>
+                    <div class="section-title-line"></div>
+                </div>
+                
+                <!-- 會長致辭 -->
+                <div class="row align-items-center mb-5 bg-white p-4 p-lg-5 rounded-4 shadow-sm border-0 border-start border-primary border-5">
+                    <div class="col-lg-5 mb-4 mb-lg-0 text-center">
+                        <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=800&q=80" alt="會長致辭" class="img-fluid rounded-4 shadow" style="max-height: 400px; object-fit: cover;">
+                    </div>
+                    <div class="col-lg-7 ps-lg-5">
+                        <h3 class="fw-bold text-primary mb-4"><i class="bi bi-chat-quote-fill me-2 fs-2 text-gold"></i>會長致辭</h3>
+                        <p class="lead text-dark" style="line-height: 1.8; text-align: justify;">
+                            「成立本協會目的，是希望透過協會去凝聚與及團結宗親，協助宗親以低成本、高效益的方式去對接資源，創造更多商機，以助各會員事業之發展。」
+                        </p>
+                        <p class="text-muted" style="line-height: 1.8; text-align: justify;">
+                            籌備過程有幸遇到一班志同道合、有共同付出與互助理念之宗親，群策群力得以迅速籌組本協會，本人對此萬分感恩致謝。期望本會宗親以互助理念，弘揚林氏家族，令到更多宗親能夠受益受惠。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 協會宗旨 -->
+                <div class="mb-5 pt-4">
+                    <h3 class="mb-4 fw-bold text-primary text-center"><i class="bi bi-flag-fill me-2 text-gold"></i>協會宗旨</h3>
+                    <div class="row g-4">
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card h-100 shadow-sm border-0 p-4 hover-lift rounded-4">
+                                <h5 class="fw-bold text-dark mb-3"><i class="bi bi-people-fill text-primary me-2"></i>團結宗親</h5>
+                                <p class="text-muted mb-0">弘揚林氏文化，透過活動和會議，增強宗親之間的聯繫和認識，建立互助、互信及互愛精神。</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card h-100 shadow-sm border-0 p-4 hover-lift rounded-4">
+                                <h5 class="fw-bold text-dark mb-3"><i class="bi bi-graph-up-arrow text-primary me-2"></i>促進業務</h5>
+                                <p class="text-muted mb-0">搭建一個有效益平台，讓林氏企業家之間分享經驗、知慧和資源，促進業務交流和合作。</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card h-100 shadow-sm border-0 p-4 hover-lift rounded-4">
+                                <h5 class="fw-bold text-dark mb-3"><i class="bi bi-globe-americas text-primary me-2"></i>建立影響力</h5>
+                                <p class="text-muted mb-0">推動林氏企業在全球市場的發展、促進國際間的合作與聯繫，讓林氏成為全球最有影響力的姓氏之一。</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-6">
+                            <div class="card h-100 shadow-sm border-0 p-4 hover-lift rounded-4">
+                                <h5 class="fw-bold text-dark mb-3"><i class="bi bi-heart-fill text-primary me-2"></i>回饋社會</h5>
+                                <p class="text-muted mb-0">提倡宗親關懷社會、幫助弱勢，身體力行。(每年經費盈餘作慈善用途)</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-6">
+                            <div class="card h-100 shadow-sm border-0 p-4 hover-lift rounded-4">
+                                <h5 class="fw-bold text-dark mb-3"><i class="bi bi-book-half text-primary me-2"></i>文化傳承</h5>
+                                <p class="text-muted mb-0">讓新一代宗親了解宗族歷史，致力保護和傳承林氏文化，增強文化自信。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 會員使命 -->
+                <div class="mb-4 pt-4">
+                    <h3 class="mb-4 fw-bold text-primary text-center"><i class="bi bi-bullseye me-2 text-gold"></i>會員使命</h3>
+                    <div class="row g-4 justify-content-center">
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100 bg-primary text-white border-0 p-4 shadow rounded-4 text-center hover-lift">
+                                <i class="bi bi-link-45deg fs-1 mb-3 text-gold"></i>
+                                <h5 class="fw-bold mb-3">團結宗親</h5>
+                                <p class="opacity-75 mb-0">透過活動交流及會議參與，增強宗親之間的聯繫及凝聚力，互相扶持。</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100 bg-primary text-white border-0 p-4 shadow rounded-4 text-center hover-lift">
+                                <i class="bi bi-share-fill fs-1 mb-3 text-gold"></i>
+                                <h5 class="fw-bold mb-3">網絡發展</h5>
+                                <p class="opacity-75 mb-0">結識全球林氏企業家與專業人士，以無私精神互相引薦，擴大人脈。</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card h-100 bg-primary text-white border-0 p-4 shadow rounded-4 text-center hover-lift">
+                                <i class="bi bi-lightning-charge-fill fs-1 mb-3 text-gold"></i>
+                                <h5 class="fw-bold mb-3">資源分享</h5>
+                                <p class="opacity-75 mb-0">匯聚各行各業宗親，分享行業資訊，激發創新思維，提升競爭力。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 3. 協會成員 (Members) ================= -->
+        <div id="members" class="page-section d-none fade-in py-5">
+            <div class="container py-4">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold display-5">協會架構與理事</h2>
+                    <div class="section-title-line"></div>
+                </div>
+                
+                <h3 class="text-center mb-4 fw-bold text-secondary">核心內閣成員</h3>
+                
+                <!-- 頂層：兩位會長 -->
+                <div class="row row-cols-1 row-cols-md-2 g-4 mb-4 justify-content-center" style="max-width: 700px; margin: 0 auto;">
+                    <div class="col">
+                        <div class="card h-100 text-center shadow-sm border-0 border-top border-primary border-4 bg-white rounded-4 hover-lift">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80" class="card-img-top rounded-circle mx-auto mt-4 object-fit-cover shadow" style="width: 120px; height: 120px;" alt="林鋰滔">
+                            <div class="card-body p-4">
+                                <span class="badge bg-primary rounded-pill mb-2">會長</span>
+                                <h5 class="card-title text-dark fw-bold mb-2">林鋰滔</h5>
+                                <p class="card-text small text-secondary mt-3">中國銀河國際聯席董事</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 text-center shadow-sm border-0 border-top border-primary border-4 bg-white rounded-4 hover-lift">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80" class="card-img-top rounded-circle mx-auto mt-4 object-fit-cover shadow" style="width: 120px; height: 120px;" alt="林偉光">
+                            <div class="card-body p-4">
+                                <span class="badge bg-primary rounded-pill mb-2">會長</span>
+                                <h5 class="card-title text-dark fw-bold mb-2">林偉光</h5>
+                                <p class="card-text small text-secondary mt-3">精藝出版社有限公司 CEO</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 底層：兩位副會長與一位財務秘書 -->
+                <div class="row row-cols-1 row-cols-md-3 g-4 mb-5 justify-content-center">
+                    <div class="col">
+                        <div class="card h-100 text-center shadow-sm border-0 border-top border-primary border-4 bg-white rounded-4 hover-lift">
+                            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80" class="card-img-top rounded-circle mx-auto mt-4 object-fit-cover shadow" style="width: 120px; height: 120px;" alt="林益琳">
+                            <div class="card-body p-4">
+                                <span class="badge bg-primary rounded-pill mb-2">副會長</span>
+                                <h5 class="card-title text-dark fw-bold mb-2">林益琳</h5>
+                                <p class="card-text small text-secondary mt-3">億網聯有限公司董事</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 text-center shadow-sm border-0 border-top border-primary border-4 bg-white rounded-4 hover-lift">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" class="card-img-top rounded-circle mx-auto mt-4 object-fit-cover shadow" style="width: 120px; height: 120px;" alt="林麗琼">
+                            <div class="card-body p-4">
+                                <span class="badge bg-primary rounded-pill mb-2">副會長</span>
+                                <h5 class="card-title text-dark fw-bold mb-2">林麗琼</h5>
+                                <p class="card-text small text-secondary mt-3">完美皇朝集團 聯席董事</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 text-center shadow-sm border-0 border-top border-primary border-4 bg-white rounded-4 hover-lift">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80" class="card-img-top rounded-circle mx-auto mt-4 object-fit-cover shadow" style="width: 120px; height: 120px;" alt="林忠萍">
+                            <div class="card-body p-4">
+                                <span class="badge bg-primary rounded-pill mb-2">財務秘書</span>
+                                <h5 class="card-title text-dark fw-bold mb-2">林忠萍</h5>
+                                <p class="card-text small text-secondary mt-3">忠信世貿有限公司總經理</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="text-center mb-4 fw-bold text-secondary mt-5">理事 / 董事成員</h3>
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-5" id="directors-list">
+                    <!-- 理事成員將用 JavaScript 渲染，保持 HTML 簡潔 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 4. 最新消息與活動 (News & Events) ================= -->
+        <div id="news" class="page-section d-none fade-in py-5">
+            <div class="container py-4">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold display-5">新聞與動態</h2>
+                    <div class="section-title-line"></div>
+                </div>
+
+                <!-- 博客風格文章網格 (Odoo Blog Style) -->
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-5" id="news-blog-list">
+                    <!-- 文章卡片將由 JavaScript 渲染 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 5. 加入我們 (Join Us) ================= -->
+        <div id="join" class="page-section d-none fade-in bg-light py-5">
+            <div class="container py-4">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold display-5">加入全球林氏企業家協會</h2>
+                    <div class="section-title-line"></div>
+                    <p class="text-muted fs-5 mt-3">填寫入會申請表，立即解鎖全球商務網絡 (2年會籍 HK$1,600)</p>
+                </div>
+                
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <div class="card shadow-lg border-0 rounded-4">
+                            <div class="card-body p-4 p-md-5">
+                                <form onsubmit="alert('此為預覽表單，功能尚未串接伺服器。'); return false;">
+                                    
+                                    <!-- 1. 基本資料 -->
+                                    <div class="p-4 rounded-4 mb-4" style="background-color: #fcfcfc; border: 1px solid #e9ecef;">
+                                        <h4 class="mb-4 fw-bold text-primary border-start border-primary border-4 ps-3">一、基本資料</h4>
+                                        <div class="row g-4">
+                                            <div class="col-md-6">
+                                                <label class="form-label">中文姓名 <span class="text-danger">*</span></label>
+                                                <input type="text" class="form-control" placeholder="請輸入中文姓名" required>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">英文姓名</label>
+                                                <input type="text" class="form-control" placeholder="請輸入英文姓名">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">稱謂</label>
+                                                <div class="d-flex gap-4 mt-2">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="radio" name="title" id="titleMr" value="mr" checked>
+                                                        <label class="form-check-label" for="titleMr">先生</label>
+                                                    </div>
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="radio" name="title" id="titleMs" value="ms">
+                                                        <label class="form-check-label" for="titleMs">女士</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">手機號碼 (WhatsApp) <span class="text-danger">*</span></label>
+                                                <input type="tel" class="form-control" placeholder="例如: 9876 5432" required>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">微信號</label>
+                                                <input type="text" class="form-control" placeholder="輸入微信號">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">電郵地址 <span class="text-danger">*</span></label>
+                                                <input type="email" class="form-control" placeholder="example@email.com" required>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label">最佳聯繫方式</label>
+                                                <div class="d-flex flex-wrap gap-4 mt-2">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="radio" name="contactPref" id="prefWa" value="whatsapp" checked>
+                                                        <label class="form-check-label" for="prefWa">WhatsApp</label>
+                                                    </div>
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="radio" name="contactPref" id="prefWechat" value="wechat">
+                                                        <label class="form-check-label" for="prefWechat">微信</label>
+                                                    </div>
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="radio" name="contactPref" id="prefEmail" value="email">
+                                                        <label class="form-check-label" for="prefEmail">電郵</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 2. 公司資料 -->
+                                    <div class="p-4 rounded-4 mb-4" style="background-color: #fcfcfc; border: 1px solid #e9ecef;">
+                                        <h4 class="mb-4 fw-bold text-primary border-start border-primary border-4 ps-3">二、公司資料</h4>
+                                        <div class="row g-4">
+                                            <div class="col-md-6">
+                                                <label class="form-label">公司中文名稱 <span class="text-danger">*</span></label>
+                                                <input type="text" class="form-control" required>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">公司英文名稱</label>
+                                                <input type="text" class="form-control">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">商業登記號碼</label>
+                                                <input type="text" class="form-control">
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label class="form-label">公司成立年份</label>
+                                                <input type="text" class="form-control" placeholder="例如: 2020">
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label class="form-label">行業經驗 (年)</label>
+                                                <input type="number" class="form-control" min="0">
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label">公司地址</label>
+                                                <input type="text" class="form-control">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label">公司電話</label>
+                                                <input type="tel" class="form-control">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label">網址</label>
+                                                <input type="url" class="form-control" placeholder="https://">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label">申請人公司職位 <span class="text-danger">*</span></label>
+                                                <input type="text" class="form-control" required>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 3. 業務詳情 -->
+                                    <div class="p-4 rounded-4 mb-4" style="background-color: #fcfcfc; border: 1px solid #e9ecef;">
+                                        <h4 class="mb-4 fw-bold text-primary border-start border-primary border-4 ps-3">三、業務詳情</h4>
+                                        <div class="row g-4">
+                                            <div class="col-12">
+                                                <label class="form-label mb-3">行業類別 <span class="text-danger">*</span></label>
+                                                <div class="d-flex flex-wrap gap-4" id="business-sectors">
+                                                    <!-- 選項由 JS 渲染 -->
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label">業務簡介</label>
+                                                <textarea class="form-control" rows="2" placeholder="請簡要描述主要業務與產品"></textarea>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">主要產品 / 服務</label>
+                                                <textarea class="form-control" rows="3"></textarea>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">企業優勢與核心競爭力 (技術、市場、模式等)</label>
+                                                <textarea class="form-control" rows="3"></textarea>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label mb-3">主要市場</label>
+                                                <div class="d-flex flex-wrap gap-4 p-3 bg-white border rounded-3">
+                                                    <div class="form-check custom-checkbox"><input class="form-check-input" type="checkbox" id="mktHK"><label class="form-check-label" for="mktHK">香港</label></div>
+                                                    <div class="form-check custom-checkbox"><input class="form-check-input" type="checkbox" id="mktCN"><label class="form-check-label" for="mktCN">中國內地</label></div>
+                                                    <div class="form-check custom-checkbox"><input class="form-check-input" type="checkbox" id="mktEU"><label class="form-check-label" for="mktEU">歐洲</label></div>
+                                                    <div class="form-check custom-checkbox"><input class="form-check-input" type="checkbox" id="mktNA"><label class="form-check-label" for="mktNA">北美</label></div>
+                                                    <div class="form-check custom-checkbox"><input class="form-check-input" type="checkbox" id="mktAsia"><label class="form-check-label" for="mktAsia">亞洲其他地區</label></div>
+                                                    <div class="form-check custom-checkbox"><input class="form-check-input" type="checkbox" id="mktOther"><label class="form-check-label" for="mktOther">其他</label></div>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label">未來1-3年企業發展重點或需求 (如: 市場拓展、融資、品牌提升、數位轉型等)</label>
+                                                <textarea class="form-control" rows="2"></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 4. 入會動機及參與意向 -->
+                                    <div class="p-4 rounded-4 mb-4" style="background-color: #fcfcfc; border: 1px solid #e9ecef;">
+                                        <h4 class="mb-4 fw-bold text-primary border-start border-primary border-4 ps-3">四、入會動機及參與意向</h4>
+                                        <div class="row g-4">
+                                            <div class="col-12">
+                                                <label class="form-label mb-3">a) 您希望透過加入本商會獲得什麼? (可選多項)</label>
+                                                <div class="d-flex flex-wrap gap-4 p-3 bg-white border rounded-3">
+                                                    <div class="form-check"><input class="form-check-input" type="checkbox" id="mot1"><label class="form-check-label" for="mot1">拓展人脈</label></div>
+                                                    <div class="form-check"><input class="form-check-input" type="checkbox" id="mot2"><label class="form-check-label" for="mot2">品牌宣傳與影響力提升</label></div>
+                                                    <div class="form-check"><input class="form-check-input" type="checkbox" id="mot3"><label class="form-check-label" for="mot3">商機配對</label></div>
+                                                    <div class="form-check"><input class="form-check-input" type="checkbox" id="mot4"><label class="form-check-label" for="mot4">專題講座 / 培訓</label></div>
+                                                    <div class="form-check"><input class="form-check-input" type="checkbox" id="mot5"><label class="form-check-label" for="mot5">履行社會責任，參與公益</label></div>
+                                                    <div class="form-check"><input class="form-check-input" type="checkbox" id="mot6"><label class="form-check-label" for="mot6">海外考察</label></div>
+                                                    <div class="form-check"><input class="form-check-input" type="checkbox" id="mot7"><label class="form-check-label" for="mot7">政策與商界資訊</label></div>
+                                                    <div class="form-check"><input class="form-check-input" type="checkbox" id="mot8"><label class="form-check-label" for="mot8">其他</label></div>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label">b) 您或您的企業可以為商會及其他會員提供哪些資源或貢獻? (如: 產業經驗分享、活動場地、專家資源對接等)</label>
+                                                <textarea class="form-control" rows="2"></textarea>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label mb-2">c) 您是否願意在有需要時，為林氏宗親付出時間或引薦人脈，以幫助宗親們在業務上達致成功？</label>
+                                                <div class="d-flex gap-4 p-2">
+                                                    <div class="form-check"><input class="form-check-input" type="radio" name="willingness" id="wilYes" value="yes" checked><label class="form-check-label" for="wilYes">願意</label></div>
+                                                    <div class="form-check"><input class="form-check-input" type="radio" name="willingness" id="wilNo" value="no"><label class="form-check-label" for="wilNo">暫不方便</label></div>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label mb-2">d) 您是否可以出席最少每季一次的活動？</label>
+                                                <div class="d-flex flex-wrap gap-4 align-items-center p-2">
+                                                    <div class="form-check"><input class="form-check-input" type="radio" name="attendance" id="attYes" value="yes" checked><label class="form-check-label" for="attYes">可以</label></div>
+                                                    <div class="form-check"><input class="form-check-input" type="radio" name="attendance" id="attNo" value="no"><label class="form-check-label" for="attNo">不可以 (請提供原因)</label></div>
+                                                    <input type="text" class="form-control form-control-sm" style="max-width: 250px;" placeholder="原因: 例如海外會友/其他">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="text-center mt-5">
+                                        <button type="submit" class="btn btn-primary btn-lg px-5 py-3 rounded-pill fw-bold fs-5 shadow hover-lift">
+                                            <i class="bi bi-send-fill me-2"></i>提交入會申請表
+                                        </button>
+                                        <p class="text-muted small mt-3">最終解釋權歸【全球林氏企業家協會】所有</p>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 6. 聯絡我們 (Contact Us) ================= -->
+        <div id="contact" class="page-section d-none fade-in py-5 mb-5">
+            <div class="container py-4">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold display-5">聯絡我們</h2>
+                    <div class="section-title-line"></div>
+                    <p class="text-muted fs-5 mt-3">如果您有任何疑問或合作提案，歡迎填寫下方表單與我們聯繫。</p>
+                </div>
+                
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                            <div class="row g-0">
+                                <!-- 左側：聯絡資訊 -->
+                                <div class="col-md-4 text-white bg-primary p-5 d-flex flex-column justify-content-between">
+                                    <div>
+                                        <h3 class="mb-4 fw-bold">秘書處資訊</h3>
+                                        <p class="mb-5 opacity-75">
+                                            歡迎世界各地的林氏宗親企業家與我們聯繫，共同建立全球互助商務網絡。
+                                        </p>
+                                        
+                                        <div class="d-flex mb-4">
+                                            <div class="bg-white text-primary rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0" style="width: 45px; height: 45px;">
+                                                <i class="bi bi-geo-alt-fill fs-5"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="fw-bold mb-1">香港秘書處</h6>
+                                                <span class="opacity-75 small">香港灣仔軒尼詩道302-308號<br>集成中心12樓1201室</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="d-flex">
+                                            <div class="bg-white text-primary rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0" style="width: 45px; height: 45px;">
+                                                <i class="bi bi-telephone-fill fs-5"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="fw-bold mb-1">聯絡電話</h6>
+                                                <span class="opacity-75 small">
+                                                    (852) 5535 0808<br>
+                                                    (852) 9343 5430<br>
+                                                    (852) 9288 7866
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- 右側：聯絡表單 -->
+                                <div class="col-md-8 p-5 bg-white">
+                                    <h3 class="text-dark fw-bold mb-4">線上咨詢</h3>
+                                    <form onsubmit="alert('感謝您的來信，我們將盡快與您聯絡！'); return false;">
+                                        <div class="row g-4">
+                                            <div class="col-md-6">
+                                                <label class="form-label">姓名 <span class="text-danger">*</span></label>
+                                                <input type="text" class="form-control bg-light" required>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">電話號碼</label>
+                                                <input type="tel" class="form-control bg-light">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">電子郵箱 <span class="text-danger">*</span></label>
+                                                <input type="email" class="form-control bg-light" required>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">您的公司</label>
+                                                <input type="text" class="form-control bg-light">
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label">主題 <span class="text-danger">*</span></label>
+                                                <input type="text" class="form-control bg-light" required>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label">咨詢 <span class="text-danger">*</span></label>
+                                                <textarea class="form-control bg-light" rows="4" placeholder="請輸入您的問題或合作提案..." required></textarea>
+                                            </div>
+                                            <div class="col-12 mt-4 text-end">
+                                                <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5 fw-bold hover-lift">
+                                                    <i class="bi bi-send-fill me-2"></i>送出訊息
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- 頁腳 Footer -->
+    <footer class="bg-dark text-white py-5 mt-auto">
+        <div class="container">
+            <div class="row g-4 border-bottom border-secondary pb-4 mb-4">
+                <div class="col-lg-5">
+                    <h5 class="fw-bold mb-3 d-flex align-items-center">
+                        <i class="bi bi-globe-asia-australia me-2"></i>全球林氏企業家協會
+                    </h5>
+                    <p class="text-light opacity-75 pe-lg-5">
+                        以「林氏厚德，商道傳承」為理念，致力於團結全球林氏宗親，搭建資源共享與業務合作的高效平台。
+                    </p>
+                </div>
+                <div class="col-lg-3">
+                    <h5 class="fw-bold mb-3">快速連結</h5>
+                    <ul class="list-unstyled opacity-75">
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none" onclick="navigateTo('about'); return false;">關於我們</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none" onclick="navigateTo('members'); return false;">協會架構</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none" onclick="navigateTo('news'); return false;">新聞與動態</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none" onclick="navigateTo('join'); return false;">入會申請</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">香港秘書處</h5>
+                    <ul class="list-unstyled opacity-75">
+                        <li class="mb-2"><i class="bi bi-geo-alt-fill me-2"></i>香港灣仔軒尼詩道302-308號集成中心12樓1201室</li>
+                        <li class="mb-2"><i class="bi bi-telephone-fill me-2"></i>(852) 5535 0808</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center opacity-50 small">
+                <p class="mb-0">© 2026 全球林氏企業家協會 版權所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS (包含 Popper 確保手機選單正常運作) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- 頁面邏輯 JavaScript -->
+    <script>
+        // --- 資料渲染區塊 ---
+        // 渲染理事名單
+        const directors = [
+            { name: '林仲賢', role: 'Mode 室內設計公司 董事' },
+            { name: '林佳', role: '雅尚家居設計 總經理' },
+            { name: '林淑棠', role: '愛心力量創會主席 (中西醫療)' },
+            { name: '林振強', role: '美栢中國有限公司 總裁' },
+            { name: '林景華', role: '澳門味全餐飲管理 董事總經理' },
+            { name: '林心怡', role: '深圳夢想方舟藝人經紀有限公司 聯合創始人' },
+            { name: '林暐諾', role: '曦樂運動健康管理及治療中心 創辦人' },
+            { name: '林秉福', role: '新天地酒店集團 董事' },
+            { name: '林雋樂', role: '如樂人製作有限公司 項目總監 / 香港冠軍魔術師' },
+            { name: '林均傑', role: '匯信企業服務有限公司 執行董事' },
+            { name: '林啟銘', role: '動傳播媒體 創辦人' },
+            { name: '林卓峰', role: '大東按揭 總經理' },
+            { name: '林萬麒', role: '亞軟科技 總經理' },
+            { name: '林貞谷', role: '裏光工作室有限公司 董事' },
+            { name: '林剛鋒', role: '廣東星辰律師事務所' }
+        ];
+
+        const directorsHtml = directors.map(member => `
+            <div class="col">
+                <div class="card h-100 shadow-sm border-0 rounded-4">
+                    <div class="card-body d-flex align-items-center p-4">
+                        <div class="rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center me-3 shadow-sm flex-shrink-0" style="width: 50px; height: 50px; font-size: 20px;">
+                            ${member.name.charAt(1)}
+                        </div>
+                        <div>
+                            <h5 class="card-title fw-bold text-dark mb-1 fs-6">${member.name}</h5>
+                            <p class="card-text text-muted small mb-0">${member.role}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+        document.getElementById('directors-list').innerHTML = directorsHtml;
+
+        // 渲染博客風格的新聞動態
+        const newsPosts = [
+            {
+                title: '創會周年慶典暨啟動禮',
+                category: '協會盛事',
+                date: '2026年1月30日',
+                location: '九龍富豪酒店',
+                excerpt: '誠摯邀請全球林氏宗親共襄盛舉，見證歷史時刻。此次慶典將宣佈協會正式啟動，並進行首屆內閣就職典禮。',
+                image: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                title: '惠東林家祠堂誓師大會',
+                category: '過往回顧',
+                date: '2025年11月8日',
+                location: '惠東縣林家祠堂',
+                excerpt: '與國內企業家宗親作深度商務交流，凝聚共識，為協會成立奠定穩固基礎。尋根問祖，傳承林氏厚德。',
+                image: 'https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                title: '第一季會員商聚：主席公司參訪',
+                category: '商務交流',
+                date: '2026年3月20日',
+                location: '主席公司',
+                excerpt: '新年度首場企業參訪活動，深入了解主席企業的成功之道，探討行業發展趨勢與潛在合作機遇，互利共贏。',
+                image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32b7?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                title: '第二季會員商聚：副主席公司交流',
+                category: '商務交流',
+                date: '2026年5月29日',
+                location: '副主席公司',
+                excerpt: '匯聚行業菁英，分享資源與管理經驗。活動設有專題分享及自由交流環節，助力會員拓展人脈與商業版圖。',
+                image: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                title: '下半年會員商聚系列預告',
+                category: '活動預告',
+                date: '2026年7月/10月',
+                location: '理事公司',
+                excerpt: '下半年將持續於各理事公司舉辦商聚活動，推動項目深度對接與跨行業合作，敬請各位會員預留時間參與。',
+                image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                title: '年度中國林氏祠堂拜祖之旅',
+                category: '尋根之旅',
+                date: '2026年12月18日',
+                location: '中國內地',
+                excerpt: '年終特別策劃，組織會員前往中國內地林氏重要祠堂進行拜祖，弘揚傳統文化，增進宗親情誼，不忘根本。',
+                image: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=600&q=80'
+            }
+        ];
+
+        // 渲染至新聞頁面 (全 6 篇)
+        const newsHtml = newsPosts.map((post, index) => `
+            <div class="col stagger-${(index % 4) + 1}">
+                <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden hover-lift" style="cursor: pointer;" onclick="alert('文章詳情頁面即將上線！')">
+                    <div class="position-relative">
+                        <img src="${post.image}" class="card-img-top w-100 object-fit-cover" style="height: 240px;" alt="${post.title}">
+                        <span class="position-absolute top-0 start-0 m-3 badge bg-gold text-dark fs-6 shadow-sm px-3 py-2 rounded-pill">${post.category}</span>
+                    </div>
+                    <div class="card-body p-4 d-flex flex-column bg-white">
+                        <h4 class="card-title fw-bold text-dark mb-3 line-clamp-2">${post.title}</h4>
+                        <p class="card-text text-muted mb-4 flex-grow-1" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.6;">${post.excerpt}</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top" style="border-color: #f0f0f0 !important;">
+                            <span class="text-muted small fw-medium"><i class="bi bi-calendar3 me-2"></i>${post.date}</span>
+                            <span class="text-primary small fw-bold"><i class="bi bi-geo-alt-fill me-1"></i>${post.location}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+        document.getElementById('news-blog-list').innerHTML = newsHtml;
+
+        // 渲染至首頁最新動態 (取前 3 篇)
+        const homeNewsHtml = newsPosts.slice(0, 3).map((post, index) => `
+            <div class="col-md-4 stagger-${index + 1}">
+                <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden hover-lift" style="cursor: pointer;" onclick="navigateTo('news')">
+                    <div class="position-relative">
+                        <img src="${post.image}" class="card-img-top w-100 object-fit-cover" style="height: 220px;" alt="${post.title}">
+                        <span class="position-absolute top-0 start-0 m-3 badge bg-gold text-dark fs-6 shadow-sm px-3 py-1 rounded-pill">${post.category}</span>
+                    </div>
+                    <div class="card-body p-4 d-flex flex-column bg-white">
+                        <h5 class="card-title fw-bold text-dark mb-3">${post.title}</h5>
+                        <p class="card-text text-muted mb-4 flex-grow-1" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.6;">${post.excerpt}</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top" style="border-color: #f0f0f0 !important;">
+                            <span class="text-muted small fw-medium"><i class="bi bi-calendar3 me-2"></i>${post.date}</span>
+                            <span class="text-primary small fw-bold"><i class="bi bi-arrow-right-circle-fill fs-5"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+        document.getElementById('home-news-list').innerHTML = homeNewsHtml;
+
+        // 渲染行業類別 Checkbox
+        const sectors = ['制造科技/互聯網', '金融/投資', '貿易/零售', '服務業', '文化/創意', '大健康', '其他'];
+        const sectorsHtml = sectors.map((sector, idx) => `
+            <div class="form-check custom-checkbox">
+                <input class="form-check-input" type="checkbox" id="sector${idx}">
+                <label class="form-check-label" for="sector${idx}">${sector}</label>
+            </div>
+        `).join('');
+        document.getElementById('business-sectors').innerHTML = sectorsHtml;
+
+        // --- 頁面跳轉邏輯區塊 ---
+        function navigateTo(pageId) {
+            // 隱藏所有頁面區塊
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => {
+                page.classList.add('d-none');
+            });
+
+            // 顯示目標頁面區塊
+            const targetPage = document.getElementById(pageId);
+            if(targetPage) {
+                targetPage.classList.remove('d-none');
+            }
+
+            // 更新導覽列 Active 狀態
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            const activeLinks = document.querySelectorAll(`.nav-link[data-page="${pageId}"]`);
+            activeLinks.forEach(link => {
+                link.classList.add('active');
+            });
+
+            // 若在手機版展開選單的情況下點擊，則自動收合選單
+            const navbarCollapse = document.getElementById('navbarNav');
+            if (navbarCollapse.classList.contains('show')) {
+                const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
+                if(bsCollapse) {
+                    bsCollapse.hide();
+                }
+            }
+
+            // 滾動到頁面頂部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 網頁載入完成後預設顯示首頁
+        document.addEventListener('DOMContentLoaded', () => {
+            navigateTo('home');
+        });
+    </script>
+</body>
+</html>
